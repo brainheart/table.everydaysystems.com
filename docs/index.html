@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Everyday Systems Table</title>
+  <meta name="description" content="A table-style glossary of Everyday Systems concepts, patterns, and principles.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="masthead-mark" aria-hidden="true">
+        <span>ES</span>
+      </div>
+      <div class="masthead-copy">
+        <p class="eyebrow">table.everydaysystems.com</p>
+        <h1 class="site-title">Everyday Systems Table</h1>
+        <p class="site-subtitle">A first-pass glossary and index for Reinhard Engels' durable ideas.</p>
+      </div>
+    </header>
+
+    <main class="content">
+      <section class="intro">
+        <p>
+          Browse a hand-curated starting set of systems, patterns, and supporting components surfaced from the
+          podcast metadata in this repo. Sort the table, filter by type or keyword, deep-link to a row, and
+          download the current view as CSV or JSON.
+        </p>
+      </section>
+
+      <section class="controls-panel" aria-label="Table controls">
+        <label class="search-field">
+          <span>Filter</span>
+          <input id="searchInput" type="search" placeholder="Search names, summaries, tags, or first mentions">
+        </label>
+        <div class="type-filters" id="typeFilters" aria-label="Filter by type"></div>
+        <div class="action-row">
+          <button type="button" class="action-button" id="downloadCsv">Download CSV</button>
+          <button type="button" class="action-button" id="downloadJson">Download JSON</button>
+          <button type="button" class="action-button ghost" id="resetFilters">Reset</button>
+        </div>
+        <p class="status-line" id="statusLine" aria-live="polite"></p>
+      </section>
+
+      <section class="table-panel">
+        <div class="table-wrap">
+          <table class="systems-table" id="systemsTable">
+            <thead>
+              <tr>
+                <th data-key="id" data-type="text">ID</th>
+                <th data-key="name" data-type="text">Name</th>
+                <th data-key="type" data-type="text">Type</th>
+                <th data-key="firstMention" data-type="text">First Mention</th>
+                <th data-key="summary" data-type="text">Summary</th>
+                <th data-key="tags" data-type="text">Tags</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Everyday Systems concepts table, first-pass static scaffold.</span>
+      <span class="footer-sep">·</span>
+      <span id="buildIndicator">Build 2026-04-09</span>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
